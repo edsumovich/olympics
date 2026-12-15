@@ -1094,7 +1094,6 @@
   <section class="wrap section" id="stories">
     <div class="section-head">
       <h3>Society Dispatches</h3>
-      <span class="tag">WEEKLY, WHETHER YOU LIKE IT OR NOT</span>
       <div class="flourish"><div class="ln"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c-4 0-7 3-7 7 0 5 7 11 7 11s7-6 7-11c0-4-3-7-7-7z"/></svg><div class="ln"></div></div>
     </div>
     <div class="stories-grid" id="stories-grid"></div>
@@ -2553,7 +2552,9 @@ function isWithinLastDays(dateStr, days){
 // Homepage: only stories published in the last 14 days (featured story is
 // always included regardless of date, since it's a curated top spot).
 function renderStories(){
-  const recent = STORIES.filter(s => s.featured || isWithinLastDays(s.publishedAt, 14));
+  // The featured story already appears in the hero banner above, so leave it out
+  // here. Everything else from the last 14 days is listed.
+  const recent = STORIES.filter(s => !s.featured && isWithinLastDays(s.publishedAt, 14));
   const grid = document.getElementById('stories-grid');
   if(recent.length){
     grid.innerHTML = recent.map(storyCardHTML).join('');
